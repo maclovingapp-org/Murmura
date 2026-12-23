@@ -1,0 +1,10 @@
+.DS_Store
+build/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+Packages/MurmuraCore/.build/
+Config/Local.xcconfig
+graphify-out/

@@ -1,0 +1,17 @@
+{
+  "sounds": {
+    "airplane": {"file": "airplane.m4a", "overlap": 4.0, "gainDB": 0},
+    "cafe": {"file": "cafe.m4a", "overlap": 5.0, "gainDB": 0},
+    "fan": {"file": "fan.m4a", "overlap": 4.0, "gainDB": 0},
+    "fire": {"file": "fire.m4a", "overlap": 4.0, "gainDB": 0},
+    "forest": {"file": "forest.m4a", "overlap": 5.0, "gainDB": 0},
+    "night": {"file": "night.m4a", "overlap": 4.0, "gainDB": 0},
+    "rain": {"file": "rain.m4a", "overlap": 4.0, "gainDB": 0},
+    "rainroof": {"file": "rainroof.m4a", "overlap": 4.0, "gainDB": 0},
+    "stream": {"file": "stream.m4a", "overlap": 4.0, "gainDB": 0},
+    "thunder": {"file": "thunder.m4a", "overlap": 6.0, "gainDB": 0},
+    "train": {"file": "train.m4a", "overlap": 4.0, "gainDB": 0},
+    "waves": {"file": "waves.m4a", "overlap": 5.0, "gainDB": 0},
+    "wind": {"file": "wind.m4a", "overlap": 5.0, "gainDB": 0}
+  }
+}

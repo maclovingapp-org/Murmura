@@ -1,0 +1,164 @@
+name: Murmura
+options:
+  bundleIdPrefix: com.macloving.murmura
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  xcodeVersion: "27.0"
+configFiles:
+  Debug: Config/Murmura.xcconfig
+  Release: Config/Murmura.xcconfig
+packages:
+  MurmuraCore:
+    path: Packages/MurmuraCore
+  # About window, Check for Updates (Sparkle through Macloving), Report a Problem, the onboarding template.
+  # The local checkout (tag 0.6.0): this Mac's GitHub account can't read the private repository.
+  # The public kit is https://github.com/maclovingapp-org/macloving-kit (1.0.0).
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+    group: Packages
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+    GCC_TREAT_WARNINGS_AS_ERRORS: NO
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+      SWIFT_OPTIMIZATION_LEVEL: -Onone
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: -O
+      SWIFT_COMPILATION_MODE: wholemodule
+      DEPLOYMENT_POSTPROCESSING: YES
+      # No debugger-attach entitlement (get-task-allow) in release builds.
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+targets:
+  Murmura:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "Info.plist"
+          - "AppIcon.icon"
+          - "AppIcon.icon/**"
+          - "Fonts/**"
+          - "Sounds/**"
+          - "Murmura.entitlements"
+      - path: App/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+      - path: App/Resources/Fonts
+        type: folder
+        buildPhase: resources
+      - path: App/Resources/Sounds
+        type: folder
+        buildPhase: resources
+      - path: LICENSES.md
+        buildPhase: resources
+    dependencies:
+      - package: MurmuraCore
+        product: MurmuraCore
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - package: Sparkle
+        product: Sparkle
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Murmura
+        CFBundleName: Murmura
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.lifestyle
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        # A menu bar app: the Dock icon and the menu bar appear while a window is open.
+        LSUIElement: true
+        NSHumanReadableCopyright: "© 2026 Macloving, a Space Cherries LLC product. All rights reserved."
+        ATSApplicationFontsPath: Fonts
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+        # Sparkle through MaclovingKit, which sets the feed (no SUFeedURL). The key is in Config/Version.xcconfig.
+        SUPublicEDKey: $(MURMURA_SPARKLE_PUBLIC_KEY)
+        SUVerifyUpdateBeforeExtraction: true
+        SUEnableInstallerLauncherService: true
+        SUEnableAutomaticChecks: true
+    entitlements:
+      path: App/Resources/Murmura.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        # MaclovingKit only: the update feed and Report a Problem. Murmura itself never uses the network.
+        com.apple.security.network.client: true
+        # Lets Sparkle 2 hand an update to its installer from inside the sandbox.
+        com.apple.security.temporary-exception.mach-lookup.global-name:
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spks
+          - $(PRODUCT_BUNDLE_IDENTIFIER)-spki
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.murmura
+        PRODUCT_NAME: Murmura
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_APP_SANDBOX: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/../Frameworks"]
+        ENABLE_PREVIEWS: NO
+    postBuildScripts:
+      - name: Thin embedded frameworks to arm64
+        script: '"$SRCROOT/script/thin-frameworks.sh"'
+        basedOnDependencyAnalysis: false
+        showEnvVarsInLog: false
+
+  MurmuraTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/MurmuraTests
+    dependencies:
+      - target: Murmura
+      - package: MurmuraCore
+        product: MurmuraCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.murmura.tests
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Murmura.app/Contents/MacOS/Murmura
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+
+schemes:
+  Murmura:
+    build:
+      targets:
+        Murmura: all
+        MurmuraTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: MurmuraTests
+          parallelizable: false
+    profile:
+      config: Release
+    archive:
+      config: Release

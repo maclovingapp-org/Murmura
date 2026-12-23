@@ -1,0 +1,3 @@
+// Shared build settings for Murmura. Signing: your team, automatic (see project.yml).
+#include "Version.xcconfig"
+#include? "Local.xcconfig"

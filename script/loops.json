@@ -1,0 +1,18 @@
+{
+  "_comment": "How each bundled loop is cut from its source (see LICENSES.md for sources). start/length in seconds; the loop file holds length + overlap seconds; the app crossfades the overlap into the start. targetRMS is the loop's loudness in dBFS.",
+  "loops": [
+    {"id": "rain",     "source": "rain.flac",      "start": 1290, "length": 75,  "overlap": 4, "targetRMS": -20},
+    {"id": "rainroof", "source": "rainroof.mp3",   "start": 10,   "length": 75,  "overlap": 4, "targetRMS": -21},
+    {"id": "thunder",  "source": "thunder.mp3",    "start": 85,   "length": 150, "overlap": 6, "targetRMS": -24},
+    {"id": "wind",     "source": "wind.mp3",       "start": 10,   "length": 100, "overlap": 5, "targetRMS": -22},
+    {"id": "waves",    "source": "waves.mp3",      "start": 20,   "length": 90,  "overlap": 5, "targetRMS": -20},
+    {"id": "stream",   "source": "stream.ogg",     "start": 66,   "length": 90,  "overlap": 4, "targetRMS": -21},
+    {"id": "fire",     "source": "fire.mp3",       "start": 5,    "length": 90,  "overlap": 4, "targetRMS": -21},
+    {"id": "night",    "source": "night.mp3",      "start": 5,    "length": 90,  "overlap": 4, "targetRMS": -24},
+    {"id": "cafe",     "source": "cafe.mp3",       "start": 62,   "length": 100, "overlap": 5, "targetRMS": -22},
+    {"id": "train",    "source": "train.mp3",      "start": 102,  "length": 100, "overlap": 4, "targetRMS": -20},
+    {"id": "forest",   "source": "forest-b.mp3",   "start": 8,    "length": 100, "overlap": 5, "targetRMS": -23},
+    {"id": "fan",      "source": "fan.mp3",        "start": 300,  "length": 60,  "overlap": 4, "targetRMS": -22},
+    {"id": "airplane", "source": "airplane.mp3",   "start": 5,    "length": 80,  "overlap": 4, "targetRMS": -21}
+  ]
+}

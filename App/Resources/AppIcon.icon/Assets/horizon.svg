@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Murmura: a dusk horizon. Each band is a sound; its lit length is its level. -->
+  <rect x="0" y="0" width="1024" height="1024" fill="#1B2036"/>
+  <!-- ink sky -->
+  <rect x="0" y="0" width="1024" height="268" fill="#262E4D"/>
+  <rect x="0" y="268" width="1024" height="150" fill="#2F2B4F"/>
+  <rect x="0" y="268" width="770" height="150" fill="#463F75"/>
+  <!-- plum -->
+  <rect x="0" y="418" width="1024" height="120" fill="#3E2440"/>
+  <rect x="0" y="418" width="610" height="120" fill="#6E3D66"/>
+  <!-- clay glow -->
+  <rect x="0" y="538" width="1024" height="104" fill="#4E2A22"/>
+  <rect x="0" y="538" width="862" height="104" fill="#B0573A"/>
+  <!-- sand: the horizon -->
+  <rect x="0" y="642" width="1024" height="62" fill="#E6BA7E"/>
+  <!-- moss land -->
+  <rect x="0" y="704" width="1024" height="320" fill="#2A3A24"/>
+  <rect x="0" y="704" width="690" height="170" fill="#4A6640"/>
+  <rect x="0" y="874" width="1024" height="150" fill="#22301E"/>
+  <rect x="0" y="874" width="420" height="150" fill="#3B5233"/>
+  <!-- level markers -->
+  <rect x="762" y="268" width="8" height="150" fill="#F2E9DA"/>
+  <rect x="602" y="418" width="8" height="120" fill="#F2E9DA"/>
+  <rect x="854" y="538" width="8" height="104" fill="#F2E9DA"/>
+  <rect x="682" y="704" width="8" height="170" fill="#F2E9DA"/>
+  <rect x="412" y="874" width="8" height="150" fill="#F2E9DA"/>
+</svg>
