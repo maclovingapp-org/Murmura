@@ -32,6 +32,8 @@ final class AudioEngine {
     private var preparing: Set<SoundID> = [] { didSet { onPreparingChanged?(preparing) } }
     private var stopTask: Task<Void, Never>?
     private var outputDevice: AudioDeviceID?
+    /// The device the output unit was last set to.
+    private var appliedDevice: AudioDeviceID?
     private let offline: Bool
     private var configObserver: NSObjectProtocol?
     private let log = Logger(subsystem: "com.macloving.murmura", category: "audio")
@@ -262,9 +264,16 @@ final class AudioEngine {
         outputDevice = id
         let target = id ?? OutputDevices.systemDefaultOutput()
         guard !offline, let target else { return }
+        // This runs whenever any audio device comes or goes (a webcam, another app's private device). Sound that is
+        // already on the right output must not be interrupted for that.
+        guard !isRunning || target != appliedDevice else { return }
         let wasRunning = isRunning
         if wasRunning { engine.stop(); isRunning = false }
-        do { try engine.outputNode.auAudioUnit.setDeviceID(target) } catch {
+        do {
+            try engine.outputNode.auAudioUnit.setDeviceID(target)
+            appliedDevice = target
+        } catch {
+            appliedDevice = nil
             log.error("Couldn't switch output: \(error.localizedDescription, privacy: .public)")
             onProblem?("Murmura couldn't switch to that output.")
         }

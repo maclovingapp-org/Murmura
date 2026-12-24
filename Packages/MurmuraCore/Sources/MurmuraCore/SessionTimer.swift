@@ -67,6 +67,12 @@ public struct SessionTimer: Codable, Equatable, Sendable {
         return endsAt.addingTimeInterval(-fadeDuration)
     }
 
+    /// Seconds of the closing fade still to go, or nil when it hasn't begun.
+    public func fadeRemaining(at now: Date = Date()) -> TimeInterval? {
+        guard let fadeStart, let endsAt, now >= fadeStart else { return nil }
+        return max(0, endsAt.timeIntervalSince(now))
+    }
+
     public var endsAt: Date? {
         guard case let .running(endsAt) = state else { return nil }
         return endsAt

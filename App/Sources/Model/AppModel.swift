@@ -64,7 +64,7 @@ final class AppModel {
     /// The mix whose name is being edited in the sidebar.
     var renamingID: String?
 
-    var volume: Double { didSet { prefs.volume = volume; pushAudio(fade: Fades.adjust, masterFade: Fades.adjust) } }
+    var volume: Double { didSet { prefs.volume = volume; pushAudio(fade: Fades.adjust, masterFade: Fades.adjust, volumeOverride: volume) } }
     var drift: Bool { didSet { prefs.drift = drift; audio.drift = drift } }
     var pauseForMicrophone: Bool {
         didSet { prefs.pauseForMicrophone = pauseForMicrophone; updateMicrophoneMonitoring() }
@@ -113,6 +113,7 @@ final class AppModel {
         openAtLogin = environment.fixtures ? false : LoginItem.isEnabled
         outputUID = prefs.outputUID
         if environment.fixtures, outcome == .fresh { Fixtures.populate(&library) }
+        nowPlaying.isEnabled = !environment.offlineAudio
         report(outcome)
         audio.drift = drift
         wireAudio()
@@ -172,7 +173,7 @@ final class AppModel {
         hasPlayed = true
         pauseReason = nil
         if timer != nil { timer?.resume(); scheduleTimer() }
-        pushAudio(fade: Fades.start, masterFade: Fades.start)
+        pushAudio(fade: Fades.start, masterFade: Fades.start, volumeOverride: volume)
         playStateChanged()
     }
 
@@ -195,6 +196,12 @@ final class AppModel {
     private func pushAudio(fade: Double, masterFade: Double, volumeOverride: Double? = nil) {
         var levels: [SoundID: Double] = [:]
         for sound in Catalog.all { let v = current.level(sound.id); if v > 0 { levels[sound.id] = v } }
+        var volumeOverride = volumeOverride, masterFade = masterFade
+        if isPlaying, volumeOverride == nil, let left = timer?.fadeRemaining() {
+            // Changing a sound or the mix during the timer's closing fade must not bring the full volume back.
+            volumeOverride = 0
+            masterFade = max(0.5, left)
+        }
         audio.apply(.init(levels: levels, playing: isPlaying, volume: volumeOverride ?? volume),
                     fade: fade, masterFade: masterFade)
     }

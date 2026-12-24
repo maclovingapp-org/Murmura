@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-24
+
+- Sound no longer drops out when another audio device appears or goes away.
+- Changing a sound while the timer fades out no longer brings back full volume.
+- The About window has a new look.
+
 ## 1.0.0 — 2026-11-14
 
 - First release of Murmura.

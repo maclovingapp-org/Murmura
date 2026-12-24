@@ -345,11 +345,9 @@
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					2DB363E6515DB0397CEFBF1F = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					5FD73F3C4018A4DA112D299E = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -364,7 +362,7 @@
 			mainGroup = F95BA9BB4D91467C03F0F982;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				8ADC50DD2304FA364755C394 /* XCRemoteSwiftPackageReference "macloving-kit" */,
+				693DFCFC9296E40A44B168D4 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 				3E8CD959E5AC06AC6AF10D96 /* XCRemoteSwiftPackageReference "Sparkle" */,
 				98305D5A08BDE3939F5C2EC7 /* XCLocalSwiftPackageReference "Packages/MurmuraCore" */,
 			);
@@ -735,11 +733,11 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
-				kind = exactVersion;
-				version = 2.10.0;
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
 			};
 		};
-		8ADC50DD2304FA364755C394 /* XCRemoteSwiftPackageReference "macloving-kit" */ = {
+		693DFCFC9296E40A44B168D4 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -752,7 +750,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		0784EE6A6A5B53984434F1CC /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8ADC50DD2304FA364755C394 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 693DFCFC9296E40A44B168D4 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 		0B83FE5EB2F7B4542AB335DF /* MurmuraCore */ = {
@@ -761,7 +759,7 @@
 		};
 		162F436266D5753142D4FFF3 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8ADC50DD2304FA364755C394 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 693DFCFC9296E40A44B168D4 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
 		};
 		955C313BC54915BBEB0DDF5C /* MurmuraCore */ = {

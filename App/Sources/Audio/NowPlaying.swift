@@ -13,6 +13,8 @@ final class NowPlaying {
     }
 
     private var handlers: Handlers?
+    /// Off in unit tests, which must not show up in the Mac's own media controls.
+    var isEnabled = true
 
     func install(_ handlers: Handlers) {
         self.handlers = handlers
@@ -40,6 +42,7 @@ final class NowPlaying {
 
     /// Called whenever the mix or the play state changes.
     func update(mixName: String, playing: Bool, hasPlayed: Bool) {
+        guard isEnabled else { return }
         let center = MPNowPlayingInfoCenter.default()
         guard hasPlayed else {
             center.nowPlayingInfo = nil

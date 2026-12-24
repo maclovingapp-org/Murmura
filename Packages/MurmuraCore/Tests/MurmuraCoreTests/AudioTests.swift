@@ -338,6 +338,17 @@ private func bandPower(_ x: [Float], sampleRate: Double, from f0: Double, to f1:
 }
 
 @Suite struct TimerTests {
+    @Test func fadeRemainingOnlyDuringTheClosingFade() {
+        let t0 = Date(timeIntervalSince1970: 1_000_000)
+        var timer = SessionTimer(mode: .sleep, duration: 600, start: t0) // a two-minute fade
+        #expect(timer.fadeRemaining(at: t0.addingTimeInterval(479)) == nil)
+        #expect(timer.fadeRemaining(at: t0.addingTimeInterval(480)) == 120)
+        #expect(timer.fadeRemaining(at: t0.addingTimeInterval(590)) == 10)
+        #expect(timer.fadeRemaining(at: t0.addingTimeInterval(700)) == 0)
+        timer.pause(at: t0.addingTimeInterval(500))
+        #expect(timer.fadeRemaining(at: t0.addingTimeInterval(500)) == nil)
+    }
+
     @Test func sleepFadeIsSlowButBounded() {
         #expect(SessionTimer.sleepFade(for: 60) == 12)
         #expect(SessionTimer.sleepFade(for: 20) == 8)

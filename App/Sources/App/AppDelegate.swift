@@ -41,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Murmura is a menu bar app: it shows in the Dock and the menu bar only while one of its windows is open.
     static func updateActivationPolicy() {
+        guard !isTesting else { return }
         DispatchQueue.main.async {
             let visible = NSApp.windows.contains { w in
                 w.isVisible && w.styleMask.contains(.titled) && !(w is NSPanel) && w.className != "NSStatusBarWindow"

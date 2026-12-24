@@ -18,10 +18,9 @@ packages:
   MaclovingKit:
     url: https://github.com/maclovingapp-org/macloving-kit
     from: 1.0.0
-    group: Packages
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
-    exactVersion: 2.10.0
+    from: 2.11.1
 settings:
   base:
     SWIFT_VERSION: "6.0"
